@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Consciência Azul — Poluição dos Mares</title>
+  <meta name="description" content="Informações, imagens e ações sobre a poluição dos oceanos. IA de reconhecimento e Chat-bot (UI simulada)." />
+  <link rel="stylesheet" href="style.css">
+    <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- Script principal -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Consciência Azul</h1>
+      <p class="subtitle">Entenda, sinta e aja contra a poluição dos mares</p>
+    </div>
+
+    <nav>
+      <button class="btn" onclick="scrollToSection('sobre')">Sobre</button>
+      <button class="btn" onclick="scrollToSection('causas')">Causas</button>
+      <button class="btn" onclick="scrollToSection('consequencias')">Consequências</button>
+      <button class="btn" onclick="scrollToSection('solucoes')">Soluções</button>
+      <button class="btn" onclick="scrollToSection('fatos')">Fatos</button>
+      <button class="btn" onclick="scrollToSection('galeria')">Galeria</button>
+      <button class="btn btn-primary" id="abrirIA">IA de reconhecimento</button>
+      <button class="btn" id="btnAbrirChatbot">Chat-bot</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h2>O oceano precisa de nós — e nós precisamos dele</h2>
+        <p>Descubra como a poluição transforma paisagens marinhas, ameaça espécies e reduz qualidade de vida. Este site combina conteúdo educativo, dados e experiências visuais (animações, galeria e timeline interativa).</p>
+        <div class="hero-actions">
+          <a class="btn" href="#galeria">Ver galeria</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="static/20251030_1601_Poluição Marinha_simple_compose_01k8v7t4a1fpnt8r1ct3csbm9n (1).png" alt="Ocean plastic" />
+        <div class="decor-bubbles">
+          <div class="bubble b1"></div>
+          <div class="bubble b2"></div>
+          <div class="bubble b3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="content">
+      <h2>Sobre a poluição dos mares</h2>
+      <p>A poluição marinha é o acúmulo de substâncias (sólidas, líquidas e gasosas) e organismos invasores que alteram a qualidade da água, afetam a vida marinha e propagam pelos ecossistemas. Principais fontes: plásticos, esgoto, produtos químicos, metais pesados, derramamentos de óleo e atividades pesqueiras inadequadas.</p>
+      <div class="two-cols">
+        <div>
+          <h3>Por que é urgente?</h3>
+          <ul>
+            <li>Desequilíbrio de ecossistemas e perda de biodiversidade;</li>
+            <li>Contaminação da cadeia alimentar (microplásticos);</li>
+            <li>Impactos econômicos em turismo e pesca;</li>
+            <li>Ameaça à saúde humana por consumo de peixes contaminados.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Como reconhecer locais impactados</h3>
+          <p>Praias com lixo, manchas oleosas, cardumes mortos perto da superfície, recifes com branqueamento e presença de muitos plásticos são sinais claros. Use a ferramenta de IA (simulada aqui) para organizar imagens locais quando for integrar uma API real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="causas" class="content">
+      <h2>Causas principais</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="static/20251030_1613_Poluição por Plásticos_simple_compose_01k8v8h25cehyvh54jnk038vkv (1).png" alt="Sacolas plásticas">
+          <h3>Plásticos descartáveis</h3>
+          <p>Sacolas, garrafas e microfragmentos persistem por décadas — muitos animais confundem plástico com alimento.</p>
+        </article>
+        <article class="card">
+          <img src="static/20251030_1606_Descargas Industriais Marinhas_simple_compose_01k8v83nm2ejtvx9cgbcrr50x0.png" alt="Poluição industrial">
+          <h3>Descargas industriais</h3>
+          <p>Produtos químicos e metais pesados liberados de fábricas chegam aos rios e depois ao mar, acumulando-se em sedimentos e organismos.</p>
+        </article>
+        <article class="card">
+          <img src="static/20251030_1618_Esgoto e Residuais_simple_compose_01k8v8sx8wf38aq1wkcahhwfyy.png" alt="Esgoto">
+          <h3>Esgoto e águas residuais</h3>
+          <p>Saneamento inadequado transfere nutrientes e patógenos para o mar, provocando zonas mortas e riscos sanitários.</p>
+        </article>
+        <article class="card">
+          <img src="static/20251030_1620_Mar Poluído por Óleo_simple_compose_01k8v8xktrfsy8rt4d6vccm2xn.png" alt="Derramamento de óleo">
+          <h3>Derramamentos de óleo</h3>
+          <p>Impactam aves, mamíferos marinhos e pesca local — efeitos podem durar anos no ambiente.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="consequencias" class="content">
+      <h2>Consequências para a vida marinha</h2>
+      <div class="two-cols">
+        <div>
+          <h3>Animais afetados</h3>
+          <ul>
+            <li>Tartarugas que ingerem sacolas (confundidas com água-viva);</li>
+            <li>Aves com plumagem encharcada por óleo, impossibilitadas de voar;</li>
+            <li>Peixes contaminados por microplásticos e metais pesados;</li>
+            <li>Recifes de coral branqueados por poluentes e aquecimento.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Impactos sociais</h3>
+          <p>Comunidades costeiras perdem fontes de renda; a segurança alimentar diminui; turismo cai e os custos de limpeza são altos. A poluição é uma crise ambiental e socioeconômica.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes" class="content">
+      <h2>Soluções e como agir</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="static/20251106_1619_Reciclagem Sustentável_simple_compose_01k9d9mf1hepq8tfc2kkvr6y8y (4).png" alt="Reciclagem">
+          <h3>Reduzir + Reutilizar + Reciclar</h3>
+          <p>Evitar descartáveis, usar alternativas reutilizáveis e reciclar corretamente é a base da ação individual.</p>
+        </article>
+        <article class="card">
+          <img src="static/20251030_1631_Limpeza de Praia_simple_compose_01k8v9hqt9eh4sd8s62ds22w2g.png" alt="Coleta de lixo">
+          <h3>Limpezas costeiras</h3>
+          <p>Voluntariado em mutirões de limpeza ajuda a evitar que o lixo chegue ao mar e aumenta a conscientização local.</p>
+        </article>
+        <article class="card">
+          <img src="static/20251030_1633_Tecnologia Marítima Pública_simple_compose_01k8v9nhrjf6jssjnwvyn1jmfq.png" alt="Política ambiental">
+          <h3>Políticas públicas e tecnologia</h3>
+          <p>Leis que limitem plásticos descartáveis, melhor tratamento de esgoto e tecnologias de contenção/remoção fazem diferença em larga escala.</p>
+        </article>
+        <article class="card">
+          <img src="static/20251030_1635_Ciência e Ocenografia_simple_compose_01k8v9s55yenjbb94q6t7pbssp.png" alt="Educação ambiental">
+          <h3>Educação e pesquisa</h3>
+          <p>Programas educativos e pesquisas sobre microplásticos, filtros e biodegradação aceleram soluções eficazes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="fatos" class="content facts">
+      <h2>Fatos e números (resumo)</h2>
+      <ul>
+        <li><strong>+ milhões de toneladas:</strong> milhões de toneladas de plástico chegam ao mar anualmente (estimativas variam por estudo).</li>
+        <li><strong>Microplásticos:</strong> encontrados em peixes, água potável e até no sal marinho.</li>
+        <li><strong>Zonas mortas:</strong> áreas com pouco oxigênio aumentam devido a excesso de nutrientes descarregados.</li>
+      </ul>
+
+      <div class="timeline">
+        <h3>Linha do tempo — poluição e ações (modelo interativo)</h3>
+        <input type="range" id="timelineRange" min="1960" max="2030" value="2000" step="10">
+        <div id="timelineContent" class="timeline-content"></div>
+      </div>
+    </section>
+
+    <section id="galeria" class="content">
+      <h2>Galeria — imagens e casos</h2>
+      <p>Fotos ilustrativas que mostram tanto o impacto quanto ações de recuperação.</p>
+      <div class="gallery-grid" id="gallery">
+        <!-- imagens com data-atributos para lightbox -->
+        <img src="static/20251106_1558_Tartaruga Impactada por Plástico_simple_compose_01k9d8dtdqe7tbxtd8ekznnj5r (1).png" alt="Tartaruga e plástico" data-caption="Tartaruga afetada por plástico">
+        <img src="static/20251106_1611_Limpeza de Praia_simple_compose_01k9d95h8wfwe8dxcmnff2bbw3.png" alt="Voluntários limpando praia" data-caption="Mutirão de limpeza">
+        <img src="static/20251106_1615_Ameaça aos Recifes_simple_compose_01k9d9dj4meha9bvn9gss1cdyt.png" alt="Recifes" data-caption="Recifes em risco">
+        <img src="static/20251106_1619_Reciclagem Sustentável_simple_compose_01k9d9mf1hepq8tfc2kkvr6y8y (4).png" alt="Reciclagem" data-caption="Reciclagem como solução">
+        <img src="static/20251106_1622_Resíduos no Mar_simple_compose_01k9d9smk3f9tv9e7q1g8f0qxc.png" alt="Plásticos no mar" data-caption="Lixo flutuante no oceano">
+        <img src="static/20251106_1627_Peixes com Microplásticos_simple_compose_01k9da374demhrc2epdfgmzr49.png" alt="Peixe" data-caption="Peixes e microplásticos">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2025 Consciência Azul — informe-se e aja</div>
+    <div class="footer-actions">
+      <small>Compartilhe: </small>
+      <button class="btn" onclick="copyShare()">Copiar link</button>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+
+      <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox" aria-hidden="true">
+    <div class="modal lightbox-modal">
+      <button class="close" onclick="closeModal('lightbox')">Fechar</button>
+      <img id="lightboxImg" src="" alt="">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+:root{
+  --azul: #004d73;
+  --azul-marinho: #002b45;
+  --claro: #e8f9ff;
+  --accent: #00b4d8;
+  --glass: rgba(255,255,255,0.06);
+  --maxw:1200px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--azul-marinho),var(--azul));color:var(--claro);}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:rgba(0,0,0,0.18);backdrop-filter:blur(6px);position:sticky;top:0;z-index:50}
+.brand{display:flex;flex-direction:column}
+.brand h1{margin:0;color:var(--accent);font-size:20px}
+.subtitle{margin:0;font-size:12px;color:#cfeef8;opacity:0.9}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:inherit;cursor:pointer}
+.btn:hover{transform:translateY(-3px);background:linear-gradient(90deg,var(--accent),#0077a7);color:#fff}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#0077a7);color:#fff;border:none}
+
+/* layout */
+main{max-width:var(--maxw);margin:18px auto;padding:0 18px}
+.hero{display:grid;grid-template-columns:1fr 520px;gap:22px;align-items:center;padding:28px 0}
+.hero-text h2{margin:0;font-size:30px}
+.hero-text p{color:#d7f6ff}
+.hero-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.hero-media{position:relative;border-radius:14px;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;box-shadow:0 12px 40px rgba(0,0,0,0.5)}
+.decor-bubbles{position:absolute;inset:0;pointer-events:none}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,0.05)}
+.b1{width:90px;height:90px;left:10%;top:8%;animation:breathe 6s infinite}
+.b2{width:55px;height:55px;right:6%;bottom:12%;animation:breathe 5s infinite}
+.b3{width:35px;height:35px;left:65%;top:48%;animation:breathe 7s infinite}
+@keyframes breathe{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+/* wave */
+.wave-bg{height:80px;background-image:url('https://i.imgur.com/tEkVwP3.png');background-repeat:repeat-x;animation:wave 18s linear infinite;opacity:0.45;margin-bottom:6px}
+@keyframes wave{0%{background-position-x:0}100%{background-position-x:1200px}}
+
+/* content */
+.content{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));padding:18px;margin-top:18px;border-radius:12px}
+.content h2{margin-top:0}
+.two-cols{display:flex;gap:18px}
+.two-cols > div{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
+.card{background:rgba(255,255,255,0.03);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);transition:transform .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.5)}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+ul{margin:8px 0 0 18px}
+
+/* facts & timeline */
+.facts ul{list-style:disc;padding-left:18px}
+.timeline{margin-top:12px}
+#timelineRange{width:100%}
+.timeline-content{margin-top:12px;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px}
+
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
+.gallery-grid img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .2s}
+.gallery-grid img:hover{transform:scale(1.03)}
+
+/* footer */
+footer{padding:18px;text-align:center;margin-top:18px;color:#cfeff8;background:rgba(0,0,0,0.12);border-top:1px solid rgba(255,255,255,0.03)}
+
+/* modais */
+.modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:200}
+.modal{background:linear-gradient(180deg,var(--azul),var(--azul-marinho));padding:16px;border-radius:10px;max-width:720px;width:92%;color:var(--claro);box-shadow:0 14px 40px rgba(0,0,0,0.6)}
+.lightbox-modal img{max-width:100%;height:auto;border-radius:6px;display:block;margin:8px 0}
+.close{float:right;background:transparent;border:1px solid rgba(255,255,255,0.12);padding:6px 10px;border-radius:8px;color:var(--claro);cursor:pointer}
+
+/* chat */
+.chat-box{height:200px;overflow:auto;background:rgba(255,255,255,0.03);padding:10px;border-radius:8px;margin-bottom:8px}
+.chat-input{display:flex;gap:8px}
+.chat-input input{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--claro)}
+
+/* responsivo */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr; text-align:center}
+  .two-cols{flex-direction:column}
+  nav{gap:6px}
+}
+
+/* ===== Modal da Câmera ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 30, 60, 0.7); /* Azul escuro translúcido */
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  position: relative;
+  background: linear-gradient(180deg, rgba(0,120,180,0.95), rgba(0,60,100,0.95));
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  max-width: 720px;
+  width: 92%;
+}
+
+.modal-title {
+  color: #ffffff;
+  margin: 6px 0 12px 0;
+  font-size: 18px;
+}
+
+.video-wrap {
+  width: 100%;
+  display:flex;
+  justify-content:center;
+}
+
+video#video {
+  border-radius: 12px;
+  width: 640px;
+  max-width: 100%;
+  height: auto;
+  background: #000;
+}
+
+.controls {
+  display:flex;
+  gap: 14px;
+  margin-top: 12px;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Botão circular foto */
+.botao-foto {
+  background-color: #00c0e8;
+  border: none;
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: #00324a;
+}
+
+/* Botão fechar (canto) */
+.botao-fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* status text */
+.modal-status {
+  color: #e0f7ff;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+df-messenger {
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+df-messenger.aberto {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
